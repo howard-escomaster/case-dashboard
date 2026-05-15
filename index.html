@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>地暖案件狀態</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">內部案件看板</p>
+        <h1>地暖案件狀態</h1>
+      </div>
+      <div class="summary-grid" aria-label="案件統計">
+        <div class="summary-card">
+          <span>案件總數</span>
+          <strong id="totalCount">0</strong>
+        </div>
+        <div class="summary-card">
+          <span>未結案件</span>
+          <strong id="openCount">0</strong>
+        </div>
+        <div class="summary-card">
+          <span>已結案件</span>
+          <strong id="closedCount">0</strong>
+        </div>
+      </div>
+    </header>
+
+    <section class="controls" aria-label="搜尋與篩選">
+      <label class="search-field" for="searchInput">
+        搜尋案件
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="輸入案件編號、客戶名稱、案件名稱或地址"
+          autocomplete="off"
+        >
+      </label>
+
+      <fieldset class="filter-group">
+        <legend>是否結案</legend>
+        <div class="segment-control" id="closedFilter">
+          <button type="button" class="active" data-value="全部">全部</button>
+          <button type="button" data-value="否">否</button>
+          <button type="button" data-value="是">是</button>
+        </div>
+      </fieldset>
+    </section>
+
+    <section class="result-bar" aria-live="polite">
+      <span id="resultText">顯示 0 筆案件</span>
+      <span id="dataStatus">資料載入中</span>
+    </section>
+
+    <section class="order-grid" id="orderGrid" aria-label="案件列表"></section>
+    <p class="empty-message" id="emptyMessage">找不到符合條件的案件。</p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
