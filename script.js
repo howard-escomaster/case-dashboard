@@ -5,13 +5,6 @@ const GOOGLE_SHEET_API_URL = "https://script.google.com/macros/s/AKfycby9CUmHW_o
 // 備用方式：如果你之後想用 Google Sheet 發佈 CSV，也可以貼在這裡。
 const GOOGLE_SHEET_CSV_URL = "";
 
-const allowedConstructionProgress = [
-  "未施工",
-  "已完工",
-  "泥做地暖已完工",
-  "木地板地暖已完工"
-];
-
 const allowedClosedValues = ["是", "否"];
 
 const fallbackOrders = [
@@ -348,10 +341,6 @@ function formatDate(value) {
 }
 
 function assertValidData(order) {
-  if (!allowedConstructionProgress.includes(order.constructionProgress)) {
-    throw new Error(`${order.caseId} 的施工進度不符合限制`);
-  }
-
   if (!allowedClosedValues.includes(order.isClosed)) {
     throw new Error(`${order.caseId} 的是否結案不符合限制`);
   }
